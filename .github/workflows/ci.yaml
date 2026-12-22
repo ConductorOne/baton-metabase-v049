@@ -97,14 +97,14 @@ jobs:
       - name: Build baton-metabase-v049
         run: go build ./cmd/baton-metabase-v049
       - name: Test syncing
-        uses: ConductorOne/github-workflows/actions/sync-test@v3
+        uses: ConductorOne/github-workflows/actions/sync-test@v4
         with:
           connector: ./baton-metabase-v049
           baton-entitlement: group:${{steps.create_group.outputs.group_id}}:member
           baton-principal: ${{steps.test_user.outputs.user_id}}
           baton-principal-type: 'user'
       - name: Test Account Provisioning
-        uses: ConductorOne/github-workflows/actions/account-provisioning@v3
+        uses: ConductorOne/github-workflows/actions/account-provisioning@v4
         with:
           connector: './baton-metabase-v049'
           account-email: 'ci-user-provisioning@metabase.local'
